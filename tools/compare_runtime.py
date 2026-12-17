@@ -52,7 +52,8 @@ def read_trace(path):
     # rather than presenting an unmeasured value as zero.
     for key in ("uart_rx_ready", "uart_rx_irq_count", "uart_rx_bytes_read",
                 "uart_rx_queue_drops", "uart_rx_error_events",
-                "uart_rx_overrun_events", "uart_rx_fifo_resets", "uart_rx_gap_resets"):
+                "uart_rx_overrun_events", "uart_rx_fifo_resets", "uart_rx_gap_resets",
+                "uart_rx_queue_high_water"):
         summary[key] = metadata.get(key)
     return summary, rows
 

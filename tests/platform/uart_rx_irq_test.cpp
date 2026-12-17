@@ -36,6 +36,12 @@ osStatus_t osMessageQueueGet(osMessageQueueId_t q, void *item, uint8_t *, uint32
 QueueHandle_t xQueueCreate(UBaseType_t cap, UBaseType_t size) {
     return osMessageQueueNew(cap, size, nullptr);
 }
+uint32_t osMessageQueueGetCount(osMessageQueueId_t q) {
+    assert(q == &queued); return static_cast<uint32_t>(queued.size());
+}
+UBaseType_t uxQueueMessagesWaitingFromISR(QueueHandle_t q) {
+    return osMessageQueueGetCount(q);
+}
 BaseType_t xQueueSendFromISR(QueueHandle_t q, const void *item, BaseType_t *woken) {
     *woken = 1; return osMessageQueuePut(q, item, 0, 0) == osOK ? pdPASS : 0;
 }
@@ -116,16 +122,19 @@ int main(int argc, char **argv)
     UartRxByte item{};
     assert(!uart_rx_wait(&item) && wait_timeout == UINT32_MAX);
     inject(0xAA); inject(0x55);
+    assert(uart_rx_stats.queue_high_water == 2);
     assert(uart_rx_wait(&item) && item.value == 0xAA && item.epoch == 0);
     assert(uart_rx_wait(&item) && item.value == 0x55 && item.epoch == 0);
     for (unsigned i = 0; i < UART_RX_QUEUE_CAPACITY; ++i) inject(0x11);
     inject(0x22); inject(0x33);
     assert(uart_rx_stats.queue_drops == 2 && uart_rx_stats.epoch == 2);
+    assert(uart_rx_stats.queue_high_water == UART_RX_QUEUE_CAPACITY);
     for (unsigned i = 0; i < UART_RX_QUEUE_CAPACITY; ++i) {
         assert(uart_rx_wait(&item) && item.value == 0x11 && item.epoch == 0);
     }
     inject(0x44);
     assert(uart_rx_wait(&item) && item.value == 0x44 && item.epoch == 2);
+    assert(uart_rx_stats.queue_high_water == UART_RX_QUEUE_CAPACITY);
     inject(0xEE, true);
     assert(queued.empty() && uart_rx_stats.error_events == 1 &&
            uart_rx_stats.overrun_events == 1 && uart_rx_stats.epoch == 3);

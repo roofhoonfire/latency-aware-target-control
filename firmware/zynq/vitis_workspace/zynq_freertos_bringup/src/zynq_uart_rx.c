@@ -79,6 +79,10 @@ static void uart_rx_irq(void *reference)
         if (xQueueSendFromISR(byte_queue, &item, &higher_priority_woken) != pdPASS) {
             ++uart_rx_stats.queue_drops;
             ++uart_rx_stats.epoch;
+        } else {
+            const uint32_t used = (uint32_t)uxQueueMessagesWaitingFromISR(byte_queue);
+            if (used > uart_rx_stats.queue_high_water)
+                uart_rx_stats.queue_high_water = used;
         }
     }
     /* Arm a tail timeout after RX activity. Do NOT restart an empty timeout:

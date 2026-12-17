@@ -21,6 +21,7 @@ typedef struct {
     uint32_t irq_count;
     uint32_t bytes_read;
     uint32_t queue_drops;
+    uint32_t queue_high_water;
     uint32_t error_events;
     uint32_t overrun_events;
     uint32_t fifo_resets;

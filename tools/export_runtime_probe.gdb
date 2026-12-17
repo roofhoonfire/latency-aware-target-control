@@ -32,6 +32,7 @@ printf "# uart_rx_ready=%u\n", uart_rx_stats.ready
 printf "# uart_rx_irq_count=%u\n", uart_rx_stats.irq_count
 printf "# uart_rx_bytes_read=%u\n", uart_rx_stats.bytes_read
 printf "# uart_rx_queue_drops=%u\n", uart_rx_stats.queue_drops
+printf "# uart_rx_queue_high_water=%u\n", uart_rx_stats.queue_high_water
 printf "# uart_rx_error_events=%u\n", uart_rx_stats.error_events
 printf "# uart_rx_overrun_events=%u\n", uart_rx_stats.overrun_events
 printf "# uart_rx_fifo_resets=%u\n", uart_rx_stats.fifo_resets

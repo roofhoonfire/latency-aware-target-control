@@ -25,9 +25,11 @@ void fake_yield(BaseType_t value);
 osMessageQueueId_t osMessageQueueNew(uint32_t, uint32_t, const void *);
 osStatus_t osMessageQueuePut(osMessageQueueId_t, const void *, uint8_t, uint32_t);
 osStatus_t osMessageQueueGet(osMessageQueueId_t, void *, uint8_t *, uint32_t);
+uint32_t osMessageQueueGetCount(osMessageQueueId_t);
 QueueHandle_t xQueueCreate(UBaseType_t, UBaseType_t);
 BaseType_t xQueueSendFromISR(QueueHandle_t, const void *, BaseType_t *);
 BaseType_t xQueueReceive(QueueHandle_t, void *, uint32_t);
+UBaseType_t uxQueueMessagesWaitingFromISR(QueueHandle_t);
 
 typedef struct { volatile uint32_t SR, DR; } USART_TypeDef;
 typedef struct { USART_TypeDef *Instance; } UART_HandleTypeDef;

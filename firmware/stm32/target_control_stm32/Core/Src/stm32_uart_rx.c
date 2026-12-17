@@ -55,5 +55,9 @@ void USART1_IRQHandler(void)
     if (osMessageQueuePut(byte_queue, &item, 0U, 0U) != osOK) {
         ++uart_rx_stats.queue_drops;
         ++uart_rx_stats.epoch;
+    } else {
+        const uint32_t used = osMessageQueueGetCount(byte_queue);
+        if (used > uart_rx_stats.queue_high_water)
+            uart_rx_stats.queue_high_water = used;
     }
 }

@@ -5,6 +5,12 @@ board timing measurement, PWM waveform measurement, or WCET proof is claimed.**
 See `runtime_measurement.md` for hardware setup and trace export. Earlier
 same-priority descriptions describe the v1 baseline, not the v2 source.
 
+The later `tools/rtos_thought_experiment.py` sweep is an assumption-based
+scheduler model, not an STM32 emulator or hardware timing result. See
+`docs/rtos_thought_experiment.md`. UART ISR instrumentation now records
+`uart_rx_queue_high_water` so board qualification can inspect actual queue
+headroom. Its added ISR cost must itself be included in measurements.
+
 ## Requirements and rationale
 
 | Item | v2 requirement / scope |
